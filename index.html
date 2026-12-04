@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محصولات خانگی هومن</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf7f1;color:#30271e;font-family:Tahoma,Arial}
+header{background:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #ddd}
+.logo{font-weight:bold;font-size:20px;color:#79552e}
+button{border:0;border-radius:10px;padding:12px 18px;cursor:pointer;font-family:inherit}
+.cart,.add{background:#79552e;color:white}
+.hero{margin:25px auto;background:#eadcc7;padding:45px 15px;text-align:center;border-radius:20px;max-width:1100px}
+.search{display:block;width:90%;max-width:500px;margin:25px auto;padding:14px;border:1px solid #ddd;border-radius:10px;font:inherit}
+.products{max-width:1100px;margin:25px auto;padding:0 15px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:white;padding:14px;border-radius:16px;box-shadow:0 3px 15px #ddd}
+.card img{width:100%;height:170px;object-fit:cover;border-radius:12px}
+.price{color:#79552e;font-weight:bold;margin:12px 0}
+.add{width:100%}
+footer{text-align:center;padding:30px;color:#777}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">محصولات خانگی هومن</div>
+<button class="cart" onclick="alert('سبد خرید شما')">سبد خرید 🛒</button>
+</header>
+
+<section class="hero">
+<h1>به فروشگاه ما خوش آمدید</h1>
+<p>محصولات خانگی با کیفیت و قیمت مناسب</p>
+</section>
+
+<input class="search" id="search" placeholder="جست‌وجوی محصولات..." oninput="showProducts()">
+
+<main class="products" id="products"></main>
+
+<footer>
+<h3>محصولات خانگی هومن</h3>
+<p>از خرید شما سپاسگزاریم</p>
+</footer>
+
+<script>
+const items=[
+ {name:"محصول نمونه اول",price:100000,image:"https://placehold.co/500x350?text=Product+1"},
+ {name:"محصول نمونه دوم",price:150000,image:"https://placehold.co/500x350?text=Product+2"},
+ {name:"محصول نمونه سوم",price:200000,image:"https://placehold.co/500x350?text=Product+3"}
+];
+
+function showProducts(){
+ const q=document.getElementById("search").value;
+ const result=items.filter(p=>p.name.includes(q));
+ document.getElementById("products").innerHTML=result.map(p=>`
+ <div class="card">
+ <img src="${p.image}" alt="${p.name}">
+ <h3>${p.name}</h3>
+ <div class="price">${p.price.toLocaleString("fa-IR")} تومان</div>
+ <button class="add" onclick="alert('در مرحله بعد سبد خرید فعال می‌شود')">افزودن به سبد خرید</button>
+ </div>`).join("");
+}
+showProducts();
+</script>
+</body>
+</html>
