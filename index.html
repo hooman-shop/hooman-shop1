@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -36,6 +37,9 @@ label{font-size:14px;font-weight:bold}
 small{color:#766b60}
 #message{padding:10px;border-radius:8px;margin:10px 0}
 footer{text-align:center;padding:25px;color:#766b60}
+.tracking-box{background:white;border-radius:13px;padding:20px;margin:22px 0;box-shadow:0 2px 12px #0001}
+.tracking-result{background:#fbf8f0;border-radius:10px;padding:15px;margin-top:15px;line-height:2}
+.tracking-code{direction:ltr;text-align:center;font-size:20px;font-weight:bold;letter-spacing:2px;background:#fff;padding:13px;border:1px dashed #805b3c;border-radius:8px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -69,9 +73,25 @@ footer{text-align:center;padding:25px;color:#766b60}
         <input id="customerPhone" type="tel" autocomplete="tel" placeholder="شماره تماس">
         <label>آدرس تحویل</label>
         <textarea id="customerAddress" autocomplete="street-address" placeholder="آدرس کامل"></textarea>
-        <button onclick="submitOrder()">ثبت نهایی سفارش</button>
+        <button id="submitOrderButton" onclick="submitOrder()">ثبت نهایی سفارش</button>
         <small>پس از ثبت سفارش، اطلاعات آن برای فروشگاه ارسال می‌شود.</small>
+        <div id="orderConfirmation" class="tracking-result hidden"></div>
       </div>
+    </section>
+
+    <section class="tracking-box">
+      <h2>پیگیری سفارش</h2>
+      <p>برای مشاهده وضعیت سفارش، کد پیگیری و شماره تماس خود را وارد کن.</p>
+
+      <label>کد پیگیری سفارش</label>
+      <input id="trackCode" dir="ltr" placeholder="کد پیگیری">
+
+      <label>شماره تماس</label>
+      <input id="trackPhone" type="tel" placeholder="شماره تلفنی که هنگام سفارش وارد کردی">
+
+      <button id="trackButton" onclick="trackOrder()">پیگیری سفارش</button>
+
+      <div id="trackResult" class="tracking-result hidden"></div>
     </section>
   </section>
 
@@ -241,6 +261,12 @@ function formatMoney(value){
   return Number(value || 0).toLocaleString("fa-IR");
 }
 
+function createTrackingCode(){
+  const bytes=new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
+}
+
 function addToCart(id){
   const product=products.find(p=>String(p.id)===String(id));
   if(!product){
@@ -326,8 +352,11 @@ async function submitOrder(){
   }));
 
   const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+  const trackingCode=createTrackingCode();
 
   isSubmittingOrder=true;
+  el("submitOrderButton").disabled=true;
+  el("submitOrderButton").textContent="در حال ثبت سفارش...";
 
   try {
     const {error}=await db.from("orders").insert([{
@@ -336,7 +365,8 @@ async function submitOrder(){
       address,
       items,
       total,
-      status:"pending"
+      status:"pending",
+      tracking_code:trackingCode
     }]);
 
     if(error){
@@ -352,6 +382,18 @@ async function submitOrder(){
     el("customerPhone").value="";
     el("customerAddress").value="";
 
+    el("orderConfirmation").innerHTML=`
+      <h3>سفارش با موفقیت ثبت شد!</h3>
+      <p>کد پیگیری سفارش شما:</p>
+      <div class="tracking-code">${safe(trackingCode)}</div>
+      <p>این کد را یادداشت کن و برای پیگیری سفارش نگه دار.</p>
+      <button onclick="copyTrackingCode('${safe(trackingCode)}')">کپی کد پیگیری</button>
+    `;
+    el("orderConfirmation").classList.remove("hidden");
+
+    el("trackCode").value=trackingCode;
+    el("trackPhone").value=phone;
+
     message("سفارش با موفقیت ثبت شد.");
 
   } catch(error) {
@@ -360,6 +402,83 @@ async function submitOrder(){
 
   } finally {
     isSubmittingOrder=false;
+    el("submitOrderButton").disabled=false;
+    el("submitOrderButton").textContent="ثبت نهایی سفارش";
+  }
+}
+
+function copyTrackingCode(code){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code)
+      .then(()=>message("کد پیگیری کپی شد."))
+      .catch(()=>message("کپی انجام نشد؛ کد را دستی یادداشت کن.",true));
+  }else{
+    message("کد را به‌صورت دستی یادداشت کن.",true);
+  }
+}
+
+function statusLabel(status){
+  const labels={
+    pending:"در انتظار تماس",
+    processing:"در حال آماده‌سازی",
+    sent:"ارسال شده",
+    completed:"تکمیل شده",
+    cancelled:"لغو شده",
+    awaiting_payment:"در انتظار پرداخت",
+    paid:"پرداخت شده"
+  };
+
+  return labels[status]||status;
+}
+
+async function trackOrder(){
+  const code=el("trackCode").value.trim().toUpperCase();
+  const phone=el("trackPhone").value.trim();
+  const result=el("trackResult");
+
+  if(!code||!phone){
+    message("کد پیگیری و شماره تماس را وارد کن.",true);
+    return;
+  }
+
+  result.classList.remove("hidden");
+  result.textContent="در حال بررسی سفارش...";
+  el("trackButton").disabled=true;
+
+  try{
+    const {data,error}=await db.rpc("track_order",{
+      p_tracking_code:code,
+      p_phone:phone
+    });
+
+    if(error){
+      console.error(error);
+      result.textContent="خطا در دریافت اطلاعات سفارش. دوباره تلاش کن.";
+      return;
+    }
+
+    if(!data||data.length===0){
+      result.textContent="سفارشی با این کد پیگیری و شماره تماس پیدا نشد. اطلاعات را بررسی کن.";
+      return;
+    }
+
+    const order=data[0];
+    const date=order.created_at
+      ? new Date(order.created_at).toLocaleString("fa-IR")
+      : "نامشخص";
+
+    result.innerHTML=`
+      <h3>اطلاعات سفارش</h3>
+      <p><b>وضعیت سفارش:</b> ${safe(statusLabel(order.status))}</p>
+      <p><b>مبلغ سفارش:</b> ${formatMoney(order.total)} تومان</p>
+      <p><b>تاریخ ثبت:</b> ${safe(date)}</p>
+    `;
+
+  }catch(error){
+    console.error(error);
+    result.textContent="خطای غیرمنتظره هنگام پیگیری سفارش.";
+  }finally{
+    el("trackButton").disabled=false;
   }
 }
 
@@ -554,10 +673,11 @@ async function loadOrders(){
       <p>شماره تماس: ${safe(o.phone)}</p>
       <p>نشانی: ${safe(o.address)}</p>
       <p>مبلغ: ${Number(o.total).toLocaleString("fa-IR")} تومان</p>
+      <p>کد پیگیری: ${safe(o.tracking_code||"ثبت نشده")}</p>
       <p>اقلام سفارش: ${safe(JSON.stringify(o.items))}</p>
-      <p>وضعیت فعلی: ${safe(o.status)}</p>
+      <p>وضعیت فعلی: ${safe(statusLabel(o.status))}</p>
       <select id="status-${safe(o.id)}">
-        <option value="pending" ${o.status==="pending"?"selected":""}>در انتظار</option>
+        <option value="pending" ${o.status==="pending"?"selected":""}>در انتظار تماس</option>
         <option value="processing" ${o.status==="processing"?"selected":""}>در حال آماده‌سازی</option>
         <option value="sent" ${o.status==="sent"?"selected":""}>ارسال شده</option>
         <option value="completed" ${o.status==="completed"?"selected":""}>تکمیل شده</option>
