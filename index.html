@@ -20,7 +20,7 @@ main{max-width:1240px;margin:28px auto;padding:0 18px}.hidden{display:none!impor
 </head>
 <body>
 <header>
- <img id="storeLogo" src="https://hooman-shop.github.io/hooman-shop1/%D9%87%D9%88%D9%85%DB%8C%D9%84%D9%86%D8%AF.png" style="width:90px;height:90px;object-fit:contain;border-radius:15px;background:white;padding:4px" alt="لوگوی HomiLand">
+ <img id="storeLogo" src="https://hooman-shop.github.io/hooman-shop1/hoomiland.png" style="width:90px;height:90px;object-fit:contain;border-radius:15px;background:white;padding:4px" alt="لوگوی HomiLand">
  <h1 id="storeTitle">HomiLand | هومی‌لند</h1><p id="storeDescription">محصولات خانگی با کیفیت</p>
  <nav><button onclick="showStore()">صفحه فروشگاه</button><button onclick="showLogin()">ورود مدیر</button></nav>
 </header>
@@ -46,7 +46,7 @@ main{max-width:1240px;margin:28px auto;padding:0 18px}.hidden{display:none!impor
      <h2>شخصی‌سازی فروشگاه</h2><p>نام و لوگوی برند ثابت هستند؛ سایر تنظیمات از این بخش قابل تغییرند.</p><h3>اطلاعات اصلی</h3>
      <label>نام فروشگاه (ثابت)</label><input id="sName" value="HomiLand | هومی‌لند" disabled><label>توضیحات فروشگاه</label><textarea id="sDescription"></textarea><label>شماره تماس فروشگاه</label><input id="sPhone" type="tel">
      <hr><h3>ظاهر فروشگاه</h3><label>رنگ اصلی دکمه‌ها</label><input id="sPrimary" type="color" value="#6658e8"><label>رنگ پس‌زمینه</label><input id="sBg" type="color" value="#f5f4ff"><label>رنگ سربرگ</label><input id="sHeader" type="color" value="#292743">
-     <hr><h3>لوگو و بنر</h3><p class="hint">لوگوی HomiLand ثابت است و از فایل اصلی سایت نمایش داده می‌شود.</p><img id="logoPreview" class="preview" src="https://hooman-shop.github.io/hooman-shop1/%D9%87%D9%88%D9%85%DB%8C%D9%84%D9%86%D8%AF.png" alt="لوگوی ثابت HomiLand"><label>بارگذاری بنر از دستگاه</label><input id="sBannerFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><label>لینک مستقیم بنر (اختیاری)</label><input id="sBanner" type="url" placeholder="https://example.com/banner.jpg"><p class="hint">فایل انتخاب‌شده بر لینک واردشده اولویت دارد. حجم تصویر حداکثر ۵ مگابایت باشد.</p>
+     <hr><h3>لوگو و بنر</h3><p class="hint">لوگوی HomiLand ثابت است و از فایل اصلی سایت نمایش داده می‌شود.</p><img id="logoPreview" class="preview" src="https://hooman-shop.github.io/hooman-shop1/hoomiland.png" alt="لوگوی ثابت HomiLand"><label>بارگذاری بنر از دستگاه</label><input id="sBannerFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><label>لینک مستقیم بنر (اختیاری)</label><input id="sBanner" type="url" placeholder="https://example.com/banner.jpg"><p class="hint">فایل انتخاب‌شده بر لینک واردشده اولویت دارد. حجم تصویر حداکثر ۵ مگابایت باشد.</p>
      <div><b>پیش‌نمایش بنر</b><img id="bannerPreview" class="preview hidden" alt="پیش‌نمایش بنر"></div>
      <hr><h3>دسته‌بندی‌ها</h3><label>نام دسته‌بندی‌ها را با ویرگول جدا کن</label><textarea id="sCategories" placeholder="ترشیجات، مربا، غذاهای خانگی"></textarea><hr><h3>تنظیمات گوگل و سئو</h3><label>عنوان صفحه در گوگل (ثابت)</label><input id="sSeoTitle" value="HomiLand | هومی‌لند" disabled><label>توضیحات صفحه در گوگل</label><textarea id="sSeoDescription"></textarea><hr><h3>پاورقی سایت</h3><label>متن پایین سایت (ثابت)</label><input id="sFooter" value="HomiLand | هومی‌لند" disabled><hr><button id="saveSettingsButton" onclick="saveSettings()">ذخیره تنظیمات</button><button class="secondary" onclick="loadSettings()">بازنشانی فرم</button>
     </section>
@@ -59,7 +59,7 @@ main{max-width:1240px;margin:28px auto;padding:0 18px}.hidden{display:none!impor
 const SUPABASE_URL="https://vmwwrfomxgexatebuxlv.supabase.co";
 const SUPABASE_KEY="sb_publishable_y9LAK7654GB7hRyjQGNXpg_-7zkOQkw";
 const STORE_NAME="HomiLand | هومی‌لند";
-const STORE_LOGO="https://hooman-shop.github.io/hooman-shop1/%D9%87%D9%88%D9%85%DB%8C%D9%84%D9%86%D8%AF.png";
+const STORE_LOGO="https://hooman-shop.github.io/hooman-shop1/hoomiland.png";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let products=[],cart=[],isAdmin=false,isSubmittingOrder=false,isSavingSettings=false,isSavingProduct=false,settings={},selectedCategory="همه";
 const el=id=>document.getElementById(id);
@@ -88,6 +88,7 @@ function applySettings(s){
  document.documentElement.style.setProperty("--bg",settings.bg||"#f5f4ff");
  document.documentElement.style.setProperty("--header",settings.header||"#292743");
 }
+```javascript
 async function loadProducts(){el("products").textContent="در حال دریافت محصولات...";const {data,error}=await db.from("products").select("*").eq("is_active",true).order("created_at",{ascending:false});if(error){el("products").textContent="خطا در دریافت محصولات.";console.error(error);return}products=data||[];renderCategoryFilters();renderProducts()}
 function renderCategoryFilters(){
  const cats=["همه",...new Set(products.map(p=>p.category).filter(Boolean))];
@@ -190,122 +191,3 @@ async function saveProduct(){
  }catch(e){message("خطا در ذخیره محصول: "+e.message,true)}
  finally{isSavingProduct=false;btn.disabled=false;btn.textContent="ذخیره محصول"}
 }
-async function loadAdminProducts(){
- if(!isAdmin)return;
- const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
- if(error){el("adminProducts").textContent="خطا در دریافت محصولات: "+error.message;return}
- if(!data?.length){el("adminProducts").innerHTML='<div class="empty">هنوز محصولی ثبت نشده.</div>';return}
- el("adminProducts").innerHTML=data.map(p=>`
-  <div class="order">
-   <div class="row">
-    <div><b>${safe(p.name)}</b><p>${formatMoney(p.price)} تومان</p><span class="badge">${p.is_active?"فعال":"غیرفعال"}</span></div>
-    ${p.image_url?`<img class="preview" src="${safe(p.image_url)}" alt="">`:""}
-   </div>
-   <button type="button" data-action="edit-product" data-id="${safe(p.id)}">ویرایش</button>
-   <button type="button" class="danger" data-action="delete-product" data-id="${safe(p.id)}">حذف</button>
-  </div>
- `).join("");
-}
-async function editProduct(id){
- if(!isAdmin){message("ابتدا وارد حساب مدیر شو.",true);return}
- const {data,error}=await db.from("products").select("*").eq("id",id).single();
- if(error){message("دریافت محصول ناموفق بود: "+error.message,true);return}
- el("editId").value=data.id;el("pName").value=data.name||"";el("pDescription").value=data.description||"";el("pPrice").value=data.price;el("pImage").value=data.image_url||"";el("pCategory").value=data.category||"";el("pActive").value=String(data.is_active);el("pImageFile").value="";
- el("formTitle").textContent="ویرایش محصول";el("productTab").scrollIntoView({behavior:"smooth"});
-}
-async function deleteProduct(id){
- if(!isAdmin){message("ابتدا وارد حساب مدیر شو.",true);return}
- if(!confirm("از حذف این محصول مطمئنی؟"))return;
- const {error}=await db.from("products").delete().eq("id",id);
- if(error){message("حذف ناموفق بود: "+error.message,true);return}
- message("محصول حذف شد.");await loadAdminProducts();await loadProducts();await loadDashboard();
-}
-async function loadOrders(){
- if(!isAdmin)return;
- el("orders").textContent="در حال دریافت سفارش‌ها...";
- const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
- if(error){el("orders").textContent="خطا: "+error.message;return}
- if(!data?.length){el("orders").innerHTML='<div class="empty">هنوز سفارشی ثبت نشده.</div>';return}
- el("orders").innerHTML=data.map(o=>`
-  <div class="order">
-   <h3>مشتری: ${safe(o.customer_name)}</h3><p>شماره تماس: ${safe(o.phone)}</p><p>نشانی: ${safe(o.address)}</p>
-   <p>مبلغ: <b>${formatMoney(o.total)} تومان</b></p><p>کد پیگیری: <span dir="ltr">${safe(o.tracking_code||"ثبت نشده")}</span></p>
-   <p>اقلام: ${safe((o.items||[]).map(x=>x.name+" × "+x.quantity).join("، "))}</p><p>وضعیت: <b>${safe(statusLabel(o.status))}</b></p>
-   <label>تغییر وضعیت</label>
-   <select id="status-${safe(o.id)}">
-    <option value="pending" ${o.status==="pending"?"selected":""}>در انتظار تماس</option>
-    <option value="processing" ${o.status==="processing"?"selected":""}>در حال آماده‌سازی</option>
-    <option value="sent" ${o.status==="sent"?"selected":""}>ارسال شده</option>
-    <option value="completed" ${o.status==="completed"?"selected":""}>تکمیل شده</option>
-    <option value="cancelled" ${o.status==="cancelled"?"selected":""}>لغو شده</option>
-   </select>
-   <button type="button" data-action="update-order" data-id="${safe(o.id)}">ذخیره وضعیت</button>
-  </div>
- `).join("");
-}
-async function updateOrder(id){
- if(!isAdmin){message("ابتدا وارد حساب مدیر شو.",true);return}
- const status=el("status-"+id).value;
- const {error}=await db.from("orders").update({status}).eq("id",id);
- if(error){message("تغییر وضعیت ناموفق بود: "+error.message,true);return}
- message("وضعیت سفارش تغییر کرد.");await loadOrders();await loadDashboard();
-}
-async function loadDashboard(){
- if(!isAdmin)return;
- const [p,o]=await Promise.all([db.from("products").select("id,is_active",{count:"exact"}),db.from("orders").select("id,status",{count:"exact"})]);
- if(!p.error){el("statProducts").textContent=formatMoney(p.count||0);el("statActive").textContent=formatMoney((p.data||[]).filter(x=>x.is_active).length)}
- if(!o.error){el("statOrders").textContent=formatMoney(o.count||0);el("statPending").textContent=formatMoney((o.data||[]).filter(x=>x.status==="pending").length)}
-}
-async function loadSettings(){
- if(!isAdmin)return;
- const {data,error}=await db.from("store_settings").select("*").eq("id",1).maybeSingle();
- if(error){message("دریافت تنظیمات ناموفق بود: "+error.message,true);return}
- const s={...(data?.settings||{})};
- s.store_name=STORE_NAME;s.description=data?.description||s.description||"محصولات خانگی با کیفیت";s.phone=data?.phone||s.phone||"";
- el("sName").value=STORE_NAME;el("sName").disabled=true;el("sDescription").value=s.description;el("sPhone").value=s.phone;
- el("sPrimary").value=s.primary||"#6658e8";el("sBg").value=s.bg||"#f5f4ff";el("sHeader").value=s.header||"#292743";
- el("sCategories").value=(s.categories||[]).join("، ");el("sSeoTitle").value=STORE_NAME;el("sSeoTitle").disabled=true;
- el("sSeoDescription").value=s.seo_description||s.description;el("sFooter").value=STORE_NAME;el("sFooter").disabled=true;
- el("sBanner").value=s.banner||"";el("sBannerFile").value="";setPreview("bannerPreview",s.banner||"");setPreview("logoPreview",STORE_LOGO);settings=s;
-}
-async function saveSettings(){
- if(!isAdmin){message("ابتدا وارد حساب مدیر شو.",true);return}
- if(isSavingSettings)return;
- const btn=el("saveSettingsButton");isSavingSettings=true;btn.disabled=true;btn.textContent="در حال ذخیره تنظیمات...";
- try{
-  const s={...settings,store_name:STORE_NAME,description:el("sDescription").value.trim(),phone:el("sPhone").value.trim(),primary:el("sPrimary").value,bg:el("sBg").value,header:el("sHeader").value,logo:STORE_LOGO,banner:el("sBanner").value.trim(),categories:el("sCategories").value.split(/[,،]/).map(x=>x.trim()).filter(Boolean),seo_title:STORE_NAME,seo_description:el("sSeoDescription").value.trim(),footer:STORE_NAME};
-  const bannerFile=el("sBannerFile").files[0];if(bannerFile){message("در حال بارگذاری بنر...");s.banner=await uploadImage(bannerFile)}
-  const row={id:1,store_name:STORE_NAME,description:s.description,phone:s.phone,settings:s,updated_at:new Date().toISOString()};
-  const {error}=await db.from("store_settings").upsert(row,{onConflict:"id"});
-  if(error)throw new Error("ذخیره در جدول تنظیمات ناموفق بود: "+error.message);
-  settings=s;applySettings(s);el("sName").value=STORE_NAME;el("sSeoTitle").value=STORE_NAME;el("sFooter").value=STORE_NAME;el("sBanner").value=s.banner||"";el("sBannerFile").value="";
-  setPreview("logoPreview",STORE_LOGO);setPreview("bannerPreview",s.banner||"");message("تنظیمات با موفقیت ذخیره شدند.");
- }catch(e){console.error("saveSettings:",e);message("ذخیره تنظیمات ناموفق بود: "+(e.message||"خطای ناشناخته"),true)}
- finally{isSavingSettings=false;btn.disabled=false;btn.textContent="ذخیره تنظیمات"}
-}
-async function loadStoreSettings(){
- const {data,error}=await db.from("store_settings").select("*").eq("id",1).maybeSingle();
- if(error){console.warn("Settings:",error.message);applySettings({});return}
- const s={...(data?.settings||{})};s.store_name=STORE_NAME;s.description=data?.description||s.description||"محصولات خانگی با کیفیت";s.phone=data?.phone||s.phone;s.logo=STORE_LOGO;applySettings(s);
-}
-
-/* مدیریت کلیک دکمه‌های ساخته‌شده به‌صورت پویا */
-document.addEventListener("click",event=>{
- const button=event.target.closest("button[data-action]");
- if(!button)return;
- const action=button.dataset.action,id=button.dataset.id;
- if(action==="category")selectCategory(button.dataset.category);
- if(action==="add-cart")addToCart(id);
- if(action==="cart-change")changeCartQuantity(id,Number(button.dataset.change));
- if(action==="edit-product")editProduct(id);
- if(action==="delete-product")deleteProduct(id);
- if(action==="update-order")updateOrder(id);
-});
-
-el("sBannerFile").addEventListener("change",()=>previewSelectedFile("sBannerFile","bannerPreview"));
-el("sBanner").addEventListener("input",()=>{if(!el("sBannerFile").files[0])setPreview("bannerPreview",el("sBanner").value.trim())});
-db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session){setTimeout(()=>checkAdmin(),0)}});
-(async()=>{await loadStoreSettings();await loadProducts();const {data:{session}}=await db.auth.getSession();if(session)await checkAdmin()})();
-</script>
-</body>
-</html>
